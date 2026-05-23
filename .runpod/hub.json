@@ -1,0 +1,54 @@
+{
+  "title": "Runpod Summarize (BART · Pegasus · LongT5)",
+  "description": "Serverless GPU long-text summarization using BART, Pegasus, and LongT5 models. Supports abstractive (with chunked map-reduce for long inputs), extractive (TextRank, CPU-only fallback), bullets, and key_points modes. Returns summary, bullets, and topic tags.",
+  "type": "serverless",
+  "category": "language",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 20,
+    "presets": [
+      {
+        "name": "BART CNN (default, news)",
+        "defaults": {
+          "SUMMARIZE_MODEL": "facebook/bart-large-cnn"
+        }
+      },
+      {
+        "name": "Pegasus XSum (one-sentence)",
+        "defaults": {
+          "SUMMARIZE_MODEL": "google/pegasus-xsum"
+        }
+      },
+      {
+        "name": "BART Dialog (SAMSum)",
+        "defaults": {
+          "SUMMARIZE_MODEL": "philschmid/bart-large-cnn-samsum"
+        }
+      },
+      {
+        "name": "LongT5 (long context, books)",
+        "defaults": {
+          "SUMMARIZE_MODEL": "pszemraj/long-t5-tglobal-base-16384-book-summary"
+        }
+      },
+      {
+        "name": "Extractive (CPU TextRank)",
+        "defaults": {
+          "SUMMARIZE_MODEL": "facebook/bart-large-cnn"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "SUMMARIZE_MODEL",
+        "input": {
+          "name": "Default summarization model",
+          "type": "string",
+          "description": "Default HuggingFace model id used when the request body does not specify 'model'. One of: facebook/bart-large-cnn, facebook/bart-large-xsum, google/pegasus-xsum, google/pegasus-cnn_dailymail, google/pegasus-large, philschmid/bart-large-cnn-samsum, google/long-t5-tglobal-base, pszemraj/long-t5-tglobal-base-16384-book-summary.",
+          "default": "facebook/bart-large-cnn"
+        }
+      }
+    ]
+  }
+}

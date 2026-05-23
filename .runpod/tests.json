@@ -1,0 +1,131 @@
+{
+  "tests": [
+    {
+      "name": "abstractive_short_news",
+      "input": {
+        "text": "The European Space Agency on Tuesday announced that its newest Earth-observing satellite, designed to track tiny changes in sea-surface temperature and global wind patterns, successfully reached its target orbit after launching from French Guiana. Officials at the agency said the satellite, the first in a planned constellation of three, will provide critical climate data over the next decade. Scientists hope the higher-resolution readings will sharpen long-range hurricane forecasts and help climate models better account for ocean heat content.",
+        "mode": "abstractive",
+        "model": "facebook/bart-large-cnn",
+        "min_length": 30,
+        "max_length": 80
+      },
+      "timeout": 90000
+    },
+    {
+      "name": "abstractive_long_article_chunked",
+      "input": {
+        "text_url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+        "mode": "abstractive",
+        "model": "facebook/bart-large-cnn",
+        "min_length": 60,
+        "max_length": 200,
+        "chunk_size": 700,
+        "chunk_overlap": 60
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "bullets_mode",
+      "input": {
+        "text": "Quantum computers exploit superposition and entanglement to evaluate many states at once. The first wave of devices focused on superconducting transmons, but trapped ions and neutral atoms are now competitive on coherence times. A key bottleneck remains error correction: surface codes require many physical qubits per logical qubit, which inflates hardware budgets. Recent results show that magic-state distillation can be pipelined to reduce overhead, and some teams have demonstrated below-threshold logical error rates. The next milestone is a fault-tolerant device that maintains a single logical qubit indefinitely.",
+        "mode": "bullets",
+        "model": "facebook/bart-large-cnn",
+        "n_bullets": 5,
+        "min_length": 40,
+        "max_length": 160
+      },
+      "timeout": 90000
+    },
+    {
+      "name": "key_points_with_topics",
+      "input": {
+        "text": "Apple announced its quarterly earnings on Thursday, with iPhone revenue exceeding expectations across Europe and India. Tim Cook said the company's services business reached an all-time high, driven by App Store growth and a strong quarter for Apple Music subscriptions. Investors focused on guidance for the holiday quarter and on margins in the Mac segment, which slipped slightly due to a transition to the new M-series chips. Apple also confirmed continued investment in artificial intelligence features integrated into iOS and macOS, including on-device large language model support.",
+        "mode": "key_points",
+        "model": "facebook/bart-large-cnn",
+        "n_bullets": 4,
+        "min_length": 40,
+        "max_length": 150
+      },
+      "timeout": 90000
+    },
+    {
+      "name": "extractive_textrank_cpu",
+      "input": {
+        "text": "The honeybee dance is a remarkable communication system. Foragers returning to the hive perform a figure-eight 'waggle' pattern. The angle of the waggle run relative to vertical conveys direction relative to the sun. The duration of the waggle indicates distance to the food source. Other bees observe the dance and then leave the hive to find the resource. Karl von Frisch first decoded this behavior in the mid-twentieth century, work that earned him a Nobel Prize. Subsequent studies have shown that the dance also encodes information about resource quality and that bees adapt their dances based on environmental conditions.",
+        "mode": "extractive",
+        "n_sentences": 4
+      },
+      "timeout": 30000
+    },
+    {
+      "name": "pegasus_model",
+      "input": {
+        "text": "OpenAI's latest model release improves multi-step reasoning and long-context performance on standard benchmarks. The company released technical details on training data composition and post-training reinforcement learning. Independent evaluators report particularly strong gains on mathematics and competitive programming, while gains on factual recall remain modest. Critics note that the system still hallucinates occasionally on highly specialized domains and that latency has grown compared to the previous generation.",
+        "mode": "abstractive",
+        "model": "google/pegasus-xsum",
+        "min_length": 20,
+        "max_length": 60
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "dialog_samsum_model",
+      "input": {
+        "text": "Alice: Are we still on for dinner tonight?\nBob: Yes! 7pm at the Italian place near the park.\nAlice: Sounds good. Do you want me to book it or have you already?\nBob: I'll book it now. Should I add Carla?\nAlice: Yes, she said yesterday she'd come.\nBob: Great, booking a table for three.",
+        "mode": "abstractive",
+        "model": "philschmid/bart-large-cnn-samsum",
+        "min_length": 15,
+        "max_length": 60
+      },
+      "timeout": 90000
+    },
+    {
+      "name": "batch_list_inputs",
+      "input": {
+        "texts": [
+          "The Mars rover collected new rock samples from a region thought to have once hosted a flowing river delta.",
+          "European leaders met to discuss a new energy policy aimed at reducing dependence on imported natural gas during the winter months.",
+          "A research group published findings that a common gut bacterium may play a role in regulating mood through the vagus nerve."
+        ],
+        "mode": "abstractive",
+        "model": "facebook/bart-large-cnn",
+        "min_length": 15,
+        "max_length": 50
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "custom_min_max_length",
+      "input": {
+        "text": "The novel coronavirus pandemic prompted unprecedented coordination among national vaccine regulators. Health agencies in the United States, Europe, and Asia evaluated mRNA, viral vector, and protein subunit candidates in parallel, compressing what is normally a multi-year process into months. Manufacturing scale-up was the next bottleneck: lipid nanoparticle precursors, glass vials, and cold-chain logistics all became chokepoints at different stages. By the end of the second year, multiple booster formulations targeting newer variants had been approved, and many countries had begun integrating the shots into routine adult immunization schedules.",
+        "mode": "abstractive",
+        "model": "facebook/bart-large-cnn",
+        "min_length": 80,
+        "max_length": 200,
+        "num_beams": 6,
+        "length_penalty": 2.5
+      },
+      "timeout": 120000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "SUMMARIZE_MODEL",
+        "value": "facebook/bart-large-cnn"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
